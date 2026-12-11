@@ -99,6 +99,44 @@
   .ghost-btn:hover{background:rgba(246,198,103,.12); border-color:rgba(246,198,103,.75)}
   .wish-count{font-size:12px; color:rgba(219,233,247,.45); letter-spacing:.1em}
 
+  /* ---------- 面板通用 ---------- */
+  .wish-panel .field{margin-top:12px}
+  .wish-panel .field:first-child{margin-top:0}
+  .wish-panel .field label{
+    display:block; font-size:12px; letter-spacing:.16em;
+    color:rgba(219,233,247,.55); margin-bottom:8px;
+  }
+  .wish-panel .field input{
+    width:100%; background:#05090f; color:var(--snow);
+    border:1px solid var(--line); border-radius:2px; padding:11px 12px;
+    font-family:inherit; font-size:14px;
+  }
+  .wish-panel .field input:focus{outline:2px solid rgba(246,198,103,.6); outline-offset:1px; border-color:transparent}
+  .btn-row{display:flex; gap:8px; margin-top:14px}
+  .btn-row button{
+    flex:1; min-height:42px; font-family:inherit; font-size:13px; letter-spacing:.1em;
+    background:var(--gold); color:#12202c; border:0; border-radius:2px; cursor:pointer;
+  }
+  .btn-row button:hover{background:#ffd98e}
+  .btn-row .btn-ghost{
+    background:transparent; color:rgba(219,233,247,.8);
+    border:1px solid var(--line);
+  }
+  .btn-row .btn-ghost:hover{background:rgba(219,233,247,.08); border-color:rgba(219,233,247,.3)}
+  .btn-row .btn-danger:hover{color:#ffb4a2; border-color:rgba(255,140,110,.5); background:rgba(255,120,90,.08)}
+  #photoThumb{
+    display:block; width:100%; max-height:200px; object-fit:cover;
+    background:#05090f; border:1px solid var(--line); border-radius:2px; margin-bottom:14px;
+  }
+  .toast{
+    position:fixed; z-index:9; left:50%; top:20px; transform:translate(-50%,-10px);
+    background:rgba(9,18,29,.96); border:1px solid var(--line); border-radius:2px;
+    color:var(--snow); font-size:12px; letter-spacing:.06em; padding:10px 16px;
+    opacity:0; visibility:hidden; transition:opacity .24s ease, transform .24s ease, visibility .24s;
+    pointer-events:none; max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; visibility:visible; transform:translate(-50%,0)}
+
   /* ---------- 心愿面板 ---------- */
   .wish-panel{
     position:fixed; z-index:5; left:50%; bottom:clamp(150px,25vh,230px);
@@ -109,6 +147,13 @@
     box-shadow:0 24px 60px rgba(0,0,0,.55);
   }
   .wish-panel.open{opacity:1; visibility:visible; transform:translate(-50%,0)}
+  @media (min-width:900px){
+    .wish-panel{
+      left:auto; right:clamp(20px,4vw,48px); top:50%; bottom:auto;
+      width:340px; transform:translateY(calc(-50% + 10px));
+    }
+    .wish-panel.open{transform:translateY(-50%)}
+  }
   .wish-panel label{display:block; font-size:12px; letter-spacing:.2em; color:rgba(219,233,247,.55); margin-bottom:10px}
   .wish-row{display:flex; gap:8px}
   .wish-row input{
@@ -135,6 +180,7 @@
 
   @media (max-width:640px){
     .brand{display:none}
+    .ghost-btn{padding:11px 14px; font-size:12px; letter-spacing:.1em}
     .hud{justify-content:flex-end}
     h1{font-size:clamp(40px,12vw,64px)}
     .foot{display:none}
@@ -166,11 +212,13 @@
 </header>
 
 <main class="stage">
-  <p class="date-line">十二月 · 长夜里的光</p>
-  <h1>Merry <em>Christmas</em></h1>
-  <p class="sub">愿你在这一年的最后一个季节里，被温柔以待</p>
+  <p class="date-line" id="kickerLine">十二月 · 长夜里的光</p>
+  <h1 id="titleLine">Merry <em>Christmas</em></h1>
+  <p class="sub" id="subLine">愿你在这一年的最后一个季节里，被温柔以待</p>
   <div class="actions">
     <button class="ghost-btn" id="wishBtn" type="button">挂一个心愿</button>
+    <button class="ghost-btn" id="photoBtn" type="button">加一张照片</button>
+    <button class="ghost-btn" id="textBtn" type="button">改文案</button>
     <span class="wish-count" id="wishCount"></span>
   </div>
 </main>
@@ -184,7 +232,32 @@
   <p class="hint">心愿只会留在这台设备的浏览器里，不会上传。</p>
 </div>
 
-<div class="foot">v17.6 · 拖动<span>旋转</span> · 点击树身<span>撒星屑</span></div>
+<div class="wish-panel" id="decorPanel" role="dialog" aria-label="编辑页面文案">
+  <div class="field"><label for="kickerInput">上面一行小字</label><input id="kickerInput" type="text" maxlength="24" autocomplete="off"></div>
+  <div class="field"><label for="titleInput">主标题</label><input id="titleInput" type="text" maxlength="18" autocomplete="off"></div>
+  <div class="field"><label for="accentInput">加粗的金色词</label><input id="accentInput" type="text" maxlength="18" autocomplete="off"></div>
+  <div class="field"><label for="subInput">一句话</label><input id="subInput" type="text" maxlength="40" autocomplete="off"></div>
+  <div class="btn-row">
+    <button id="decorSave" type="button">保存</button>
+    <button id="decorReset" class="btn-ghost" type="button">恢复默认</button>
+  </div>
+  <p class="hint">改完点保存，只存在这台设备的浏览器里。</p>
+</div>
+
+<div class="wish-panel" id="photoPanel" role="dialog" aria-label="编辑照片">
+  <img id="photoThumb" alt="选中的照片">
+  <div class="field"><label for="photoCaption">照片说明</label><input id="photoCaption" type="text" maxlength="24" autocomplete="off" placeholder="比如：去年圣诞"></div>
+  <div class="btn-row">
+    <button id="photoSave" type="button">保存</button>
+    <button id="photoDelete" class="btn-ghost btn-danger" type="button">取下照片</button>
+  </div>
+  <p class="hint">选中的照片要挪位置，直接拖着它在树上移动。</p>
+</div>
+
+<input id="photoFile" type="file" accept="image/*" multiple hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="foot">v17.6 · 拖动<span>旋转</span> · 点树身<span>撒星屑</span> · 点照片<span>可编辑</span></div>
 
 <script>
 (function () {
@@ -301,6 +374,119 @@
   const WISH_LIGHTS = [];      // 挂在树上的心愿灯
   const SPARKS = [];           // 点击迸出的星屑
   const RISING = [];           // 心愿文字上升
+
+  /* ================= 文案 & 照片 ================= */
+  const DEFAULTS = {
+    kicker: '十二月 · 长夜里的光',
+    title: 'Merry',
+    accent: 'Christmas',
+    sub: '愿你在这一年的最后一个季节里，被温柔以待'
+  };
+  const DECOR = Object.assign({}, DEFAULTS);
+  const PHOTOS = [];
+  const PHOTO_MAX = 6;
+  let selectedPhoto = null;
+  const photoRects = [];
+  let toastTimer = 0;
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function applyText() {
+    document.getElementById('kickerLine').textContent = DECOR.kicker;
+    document.getElementById('subLine').textContent = DECOR.sub;
+    const h = document.getElementById('titleLine');
+    h.textContent = '';
+    h.appendChild(document.createTextNode(DECOR.title + ' '));
+    const em = document.createElement('em');
+    em.textContent = DECOR.accent;
+    h.appendChild(em);
+  }
+
+  function saveDecor() {
+    try {
+      localStorage.setItem('xmas-decor-176', JSON.stringify({
+        text: DECOR,
+        photos: PHOTOS.map(p => ({
+          id: p.id, data: p.data, caption: p.caption,
+          angle: p.angle, y: p.y, scale: p.scale, tilt: p.tilt
+        }))
+      }));
+      return true;
+    } catch (err) {
+      toast('本地空间不够，照片这次只临时生效');
+      return false;
+    }
+  }
+
+  function addPhotoRecord(o) {
+    if (!o || !o.data) return null;
+    const p = Object.assign({
+      id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6),
+      caption: '', angle: Math.random() * Math.PI * 2,
+      y: 0.3, scale: 1, tilt: 0
+    }, o);
+    p.img = new Image();
+    p.img.src = p.data;
+    PHOTOS.push(p);
+    return p;
+  }
+
+  function loadDecor() {
+    let raw = null;
+    try { raw = localStorage.getItem('xmas-decor-176'); } catch (e) { return; }
+    if (!raw) return;
+    try {
+      const d = JSON.parse(raw);
+      if (d.text) {
+        if (typeof d.text.kicker === 'string') DECOR.kicker = d.text.kicker;
+        if (typeof d.text.title === 'string' && d.text.title) DECOR.title = d.text.title;
+        if (typeof d.text.accent === 'string') DECOR.accent = d.text.accent;
+        if (typeof d.text.sub === 'string') DECOR.sub = d.text.sub;
+      }
+      (d.photos || []).slice(0, PHOTO_MAX).forEach(addPhotoRecord);
+    } catch (e) { /* 忽略损坏的数据 */ }
+  }
+
+  function handleFiles(files) {
+    const room = PHOTO_MAX - PHOTOS.length;
+    if (room <= 0) { toast('最多挂 ' + PHOTO_MAX + ' 张照片'); return; }
+    Array.from(files).slice(0, room).forEach(file => {
+      if (!file.type || file.type.indexOf('image/') !== 0) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const max = 760;
+          const sc = Math.min(1, max / Math.max(im.width, im.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.width * sc));
+          c.height = Math.max(1, Math.round(im.height * sc));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          const p = addPhotoRecord({
+            data: c.toDataURL('image/jpeg', 0.78),
+            caption: file.name.replace(/\.[^.]+$/, '').slice(0, 14),
+            angle: Math.random() * Math.PI * 2,
+            y: 0.2 + Math.random() * 0.52,
+            tilt: (Math.random() - 0.5) * 0.08
+          });
+          if (p) {
+            saveDecor();
+            openPhotoEditor(p);
+            toast('照片挂上树了，拖着它能换位置');
+          }
+        };
+        im.onerror = () => toast('这张图片读不出来，换一张试试');
+        im.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 
   function loadWishes() {
     try {
@@ -420,6 +606,85 @@
       ctx.restore();
     }
     ctx.restore();
+  }
+
+  function drawCover(img, x, y, w, h) {
+    const ir = img.width / img.height, br = w / h;
+    let sw = img.width, sh = img.height, sx = 0, sy = 0;
+    if (ir > br) { sw = img.height * br; sx = (img.width - sw) / 2; }
+    else { sh = img.width / br; sy = (img.height - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  function clipText(text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    let out = text;
+    while (out.length > 1 && ctx.measureText(out + '…').width > maxW) out = out.slice(0, -1);
+    return out + '…';
+  }
+
+  function drawPhotos(cos, sin, time, still) {
+    photoRects.length = 0;
+    if (!PHOTOS.length) return;
+    const list = PHOTOS.map(p => {
+      const r = BASE_R * Math.pow(1 - p.y, 0.84) * 1.16 + 0.015;
+      const x = Math.cos(p.angle) * r, z = Math.sin(p.angle) * r;
+      const xr = x * cos - z * sin;
+      const zr = x * sin + z * cos;
+      return { p: p, xr: xr, zr: zr, depth: CAM_Z - zr };
+    }).sort((a, b) => b.depth - a.depth);
+
+    for (let i = 0; i < list.length; i++) {
+      const it = list[i], p = it.p;
+      const k = focal() / it.depth;
+      const bob = still ? 0 : Math.sin(time * 0.0011 + p.y * 9) * 0.005;
+      const sx = cx + it.xr * k;
+      const sy = (baseY - treeH * 0.5) - (p.y + bob - 0.5) * k;
+      const h = treeH * 0.215 * (p.scale || 1) * (CAM_Z / it.depth);
+      const w = h * 0.8;
+      const behind = it.zr < 0;
+
+      ctx.save();
+      ctx.globalAlpha = behind ? 0.62 : 1;
+      ctx.translate(sx, sy);
+      ctx.rotate(p.tilt || 0);
+
+      ctx.fillStyle = 'rgba(0,0,0,.42)';
+      ctx.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+
+      ctx.fillStyle = '#f4efe4';
+      ctx.fillRect(-w / 2, -h / 2, w, h);
+
+      const pad = Math.max(2, w * 0.055);
+      const iw = w - pad * 2;
+      const ih = h * 0.74 - pad * 1.6;
+      if (p.img && p.img.complete && p.img.naturalWidth) {
+        drawCover(p.img, -w / 2 + pad, -h / 2 + pad, iw, ih);
+      } else {
+        ctx.fillStyle = '#c9d4de';
+        ctx.fillRect(-w / 2 + pad, -h / 2 + pad, iw, ih);
+      }
+
+      const cap = (p.caption || '').trim();
+      if (cap) {
+        ctx.fillStyle = '#3b3a36';
+        const fs = Math.max(9, w * 0.13);
+        ctx.font = '400 ' + fs + 'px "Noto Serif SC", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(clipText(cap, iw), 0, h / 2 - Math.max(3, h * 0.055));
+        ctx.textAlign = 'start';
+      }
+
+      if (selectedPhoto === p) {
+        ctx.strokeStyle = 'rgba(246,198,103,.95)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6);
+      }
+      ctx.restore();
+
+      photoRects.push({ x: sx - w / 2, y: sy - h / 2, w: w, h: h, photo: p });
+    }
+    ctx.globalAlpha = 1;
   }
 
   function render(time, still) {
@@ -551,6 +816,9 @@
     }
     ctx.globalAlpha = 1;
 
+    /* ---- 照片 ---- */
+    drawPhotos(cos, sin, time, still);
+
     /* ---- 星屑 ---- */
     for (let i = SPARKS.length - 1; i >= 0; i--) {
       const s = SPARKS[i];
@@ -612,44 +880,174 @@
   }
 
   /* ================= 交互 ================= */
+  let drag = null;
+
+  function localPt(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function hitPhoto(x, y) {
+    for (let i = photoRects.length - 1; i >= 0; i--) {
+      const q = photoRects[i];
+      if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) return q.photo;
+    }
+    return null;
+  }
+
   cv.addEventListener('pointerdown', e => {
-    dragging = true; lastX = e.clientX; cv.classList.add('dragging');
-    cv.setPointerCapture(e.pointerId);
+    const pt = localPt(e);
+    const p = hitPhoto(pt.x, pt.y);
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    cv.classList.add('dragging');
+    dragging = true;
+    if (p) {
+      selectedPhoto = p;
+      closeAllPanels();
+      drag = { kind: 'photo', p: p, x0: pt.x, y0: pt.y, angle0: p.angle, y0v: p.y, moved: false };
+    } else {
+      selectedPhoto = null;
+      closeAllPanels();
+      drag = { kind: 'tree', angle0: rot, moved: false };
+      lastX = e.clientX;
+    }
   });
+
   cv.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    lastX = e.clientX;
-    rot += dx * 0.006;
-    spinVel = Math.max(-0.06, Math.min(0.06, dx * 0.0006));
+    if (!drag) return;
+    if (drag.kind === 'photo') {
+      const pt = localPt(e);
+      const dx = pt.x - drag.x0, dy = pt.y - drag.y0;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      drag.p.angle = drag.angle0 + dx * 0.007;
+      drag.p.y = Math.max(0.12, Math.min(0.88, drag.y0v - dy * 0.0022));
+    } else {
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      rot += dx * 0.006;
+      spinVel = Math.max(-0.06, Math.min(0.06, dx * 0.0006));
+      if (Math.abs(dx) > 2) drag.moved = true;
+    }
   });
-  const endDrag = () => { dragging = false; cv.classList.remove('dragging'); };
+
+  function endDrag() {
+    dragging = false;
+    cv.classList.remove('dragging');
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (d.kind === 'photo') {
+      saveDecor();
+      if (!d.moved) { openPhotoEditor(d.p); }
+    }
+  }
   cv.addEventListener('pointerup', endDrag);
   cv.addEventListener('pointercancel', endDrag);
 
   cv.addEventListener('click', e => {
-    const rect = cv.getBoundingClientRect();
-    const x = e.clientX - rect.left, y = e.clientY - rect.top;
-    if (y < H * 0.12 || y > H - 90) return;
+    const pt = localPt(e);
+    if (hitPhoto(pt.x, pt.y)) return;
+    if (pt.y < H * 0.12 || pt.y > H - 90) return;
     for (let i = 0; i < 26; i++) {
       const a = Math.random() * Math.PI * 2;
       const sp = 0.6 + Math.random() * 2.6;
       SPARKS.push({
-        x: x, y: y,
+        x: pt.x, y: pt.y,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8,
         g: 0.4 + Math.random(), size: 2 + Math.random() * 4, life: 1
       });
     }
   });
 
-  /* ---- 心愿面板 ---- */
+  /* ---- 面板管理 ---- */
+  const panelIds = ['wishPanel', 'decorPanel', 'photoPanel'];
   const panel = document.getElementById('wishPanel');
   const input = document.getElementById('wishInput');
   const wishBtn = document.getElementById('wishBtn');
 
+  function closeAllPanels() {
+    panelIds.forEach(id => document.getElementById(id).classList.remove('open'));
+  }
+
+  function openPanel(id) {
+    const el = document.getElementById(id);
+    const willOpen = !el.classList.contains('open');
+    closeAllPanels();
+    if (willOpen) el.classList.add('open');
+    return willOpen;
+  }
+
   wishBtn.addEventListener('click', () => {
-    const open = panel.classList.toggle('open');
-    if (open) setTimeout(() => input.focus(), 60);
+    if (openPanel('wishPanel')) setTimeout(() => input.focus(), 60);
+  });
+
+  function openPhotoEditor(p) {
+    selectedPhoto = p;
+    document.getElementById('photoThumb').src = p.data;
+    document.getElementById('photoCaption').value = p.caption || '';
+    openPanel('photoPanel');
+  }
+
+  const photoFile = document.getElementById('photoFile');
+  document.getElementById('photoBtn').addEventListener('click', () => {
+    if (PHOTOS.length >= PHOTO_MAX) { toast('最多挂 ' + PHOTO_MAX + ' 张照片'); return; }
+    photoFile.value = '';
+    photoFile.click();
+  });
+  photoFile.addEventListener('change', e => handleFiles(e.target.files));
+
+  document.getElementById('photoSave').addEventListener('click', () => {
+    if (!selectedPhoto) return;
+    selectedPhoto.caption = document.getElementById('photoCaption').value.trim().slice(0, 24);
+    saveDecor();
+    closeAllPanels();
+    toast('照片说明已保存');
+  });
+
+  document.getElementById('photoDelete').addEventListener('click', () => {
+    if (!selectedPhoto) return;
+    const i = PHOTOS.indexOf(selectedPhoto);
+    if (i >= 0) PHOTOS.splice(i, 1);
+    selectedPhoto = null;
+    saveDecor();
+    closeAllPanels();
+    toast('照片已取下');
+  });
+
+  /* ---- 文案面板 ---- */
+  function fillTextInputs() {
+    document.getElementById('kickerInput').value = DECOR.kicker;
+    document.getElementById('titleInput').value = DECOR.title;
+    document.getElementById('accentInput').value = DECOR.accent;
+    document.getElementById('subInput').value = DECOR.sub;
+  }
+
+  document.getElementById('textBtn').addEventListener('click', () => {
+    fillTextInputs();
+    openPanel('decorPanel');
+  });
+
+  document.getElementById('decorSave').addEventListener('click', () => {
+    const kicker = document.getElementById('kickerInput').value.trim();
+    const title = document.getElementById('titleInput').value.trim();
+    const accent = document.getElementById('accentInput').value.trim();
+    const sub = document.getElementById('subInput').value.trim();
+    DECOR.kicker = kicker.slice(0, 24);
+    DECOR.title = (title || DEFAULTS.title).slice(0, 18);
+    DECOR.accent = accent.slice(0, 18);
+    DECOR.sub = sub.slice(0, 40);
+    applyText();
+    saveDecor();
+    closeAllPanels();
+    toast('文案已更新');
+  });
+
+  document.getElementById('decorReset').addEventListener('click', () => {
+    Object.assign(DECOR, DEFAULTS);
+    fillTextInputs();
+    applyText();
+    saveDecor();
+    toast('已恢复默认文案');
   });
 
   function submitWish() {
@@ -671,7 +1069,7 @@
   }
   document.getElementById('wishSend').addEventListener('click', submitWish);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') submitWish(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') panel.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllPanels(); });
 
   /* ================= 声音：铃铛版 Jingle Bells ================= */
   const soundBtn = document.getElementById('soundBtn');
@@ -771,6 +1169,8 @@
   buildRibbons();
   loadWishes();
   persistWishes();
+  loadDecor();
+  applyText();
   resize();
 
   window.addEventListener('resize', () => {
