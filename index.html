@@ -27,9 +27,9 @@
     -webkit-font-smoothing:antialiased;overflow:hidden}
   body{
     background:
-      radial-gradient(62% 42% at 50% 48%, rgba(44,96,72,.46) 0%, rgba(20,56,43,.34) 44%, rgba(8,26,21,0) 76%),
-      radial-gradient(120% 90% at 50% 108%, rgba(10,31,24,.9) 0%, rgba(6,19,15,0) 60%),
-      radial-gradient(120% 120% at 50% 30%, #123a2d 0%, #0b2a21 34%, #071a15 62%, #04100d 100%);
+      radial-gradient(60% 40% at 50% 46%, rgba(255,255,255,.62) 0%, rgba(255,247,250,.30) 46%, rgba(255,255,255,0) 76%),
+      radial-gradient(120% 90% at 50% 106%, rgba(255,232,241,.65) 0%, rgba(255,255,255,0) 62%),
+      linear-gradient(180deg, #ffeaf2 0%, #fdd0e0 36%, #f5b4ca 66%, #e79db7 100%);
   }
   #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:0}
   #scene.dragging{cursor:grabbing}
@@ -38,7 +38,7 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   }
   .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 100% at 50% 40%, transparent 40%, rgba(2,10,8,.55) 100%)}
+    background:radial-gradient(120% 100% at 50% 40%, transparent 42%, rgba(150,62,94,.20) 100%)}
 
   /* ---------- 顶部 ---------- */
   .topbar{
@@ -46,14 +46,14 @@
     padding:clamp(14px,2.4vh,26px) clamp(16px,3vw,34px);pointer-events:none;
   }
   .brand{
-    font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:rgba(232,244,236,.62);
+    font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:rgba(102,40,62,.62);
   }
   .sound{
     pointer-events:auto;width:44px;height:44px;border-radius:50%;cursor:pointer;
-    background:rgba(8,26,21,.55);border:1px solid var(--line);color:var(--cream);
+    background:rgba(255,251,252,.8);border:1px solid rgba(160,66,98,.24);color:#7a3350;
     display:grid;place-items:center;backdrop-filter:blur(6px);transition:.22s;
   }
-  .sound:hover{border-color:rgba(231,201,143,.55);color:var(--gold)}
+  .sound:hover{border-color:rgba(195,63,107,.5);color:#c33f6b}
   .sound[aria-checked="true"] .off{display:none}
   .sound[aria-checked="false"] .on{display:none}
 
@@ -64,17 +64,17 @@
   }
   .kicker{
     margin:0;font-size:11px;letter-spacing:.44em;text-indent:.44em;
-    text-transform:none;color:var(--muted);
+    text-transform:none;color:rgba(102,40,62,.58);
   }
   h1{
     margin:clamp(8px,1.4vh,16px) 0 0;font-weight:300;font-size:clamp(26px,3.4vw,46px);
-    letter-spacing:.04em;line-height:1.1;color:var(--cream);
-    text-shadow:0 2px 30px rgba(0,0,0,.55);
+    letter-spacing:.04em;line-height:1.1;color:#5d2338;
+    text-shadow:0 2px 24px rgba(255,255,255,.65);
   }
-  h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 34px rgba(231,201,143,.35)}
+  h1 em{font-style:normal;color:#c33f6b;text-shadow:0 0 30px rgba(255,255,255,.5)}
   .sub{
     margin:clamp(8px,1.4vh,14px) 0 0;font-size:clamp(12px,1.1vw,14px);
-    letter-spacing:.2em;color:rgba(232,244,236,.62);
+    letter-spacing:.2em;color:rgba(102,40,62,.6);
   }
 
   /* ---------- 底部工具条 ---------- */
@@ -82,22 +82,23 @@
     position:fixed;z-index:4;left:50%;transform:translateX(-50%);
     bottom:calc(20px + env(safe-area-inset-bottom));
     display:flex;align-items:center;gap:8px;padding:7px;
-    border-radius:999px;background:rgba(7,23,18,.62);
-    border:1px solid var(--line);backdrop-filter:blur(10px);
-    box-shadow:0 18px 40px rgba(0,0,0,.45);
+    border-radius:999px;background:rgba(255,251,252,.82);
+    border:1px solid rgba(160,66,98,.22);backdrop-filter:blur(12px);
+    box-shadow:0 16px 36px rgba(150,60,90,.22);
   }
   .toolbar button{
-    font-family:inherit;font-size:13px;letter-spacing:.14em;color:var(--cream);
+    font-family:inherit;font-size:13px;letter-spacing:.14em;color:#6b2b42;
     background:transparent;border:0;border-radius:999px;cursor:pointer;
     min-height:44px;padding:0 18px;transition:background .2s,color .2s;
     white-space:nowrap;
   }
-  .toolbar button:hover{background:rgba(231,201,143,.16);color:var(--gold)}
-  .wish-count{font-size:11px;letter-spacing:.1em;color:rgba(206,226,214,.45);padding-right:10px}
+  .toolbar button:hover{background:rgba(207,76,120,.12);color:#c33f6b}
+  .wish-count{font-size:11px;letter-spacing:.1em;color:rgba(102,40,62,.5);padding-right:10px}
   .hint{
     position:fixed;z-index:3;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));
     transition:opacity 1.6s ease;animation:fadeHint 1.2s ease 7s forwards;
-    text-align:center;font-size:11px;letter-spacing:.22em;color:rgba(206,226,214,.36);
+    text-align:center;font-size:11px;letter-spacing:.22em;color:rgba(92,34,56,.6);
+    text-shadow:0 0 10px rgba(255,255,255,.95), 0 0 18px rgba(255,255,255,.75);
     pointer-events:none;
   }
 
@@ -129,7 +130,10 @@
   .sh6{right:10vw;bottom:9vh;width:90px;height:90px;animation-delay:-5.5s}
   .sh7{left:17vw;top:29vh;width:64px;height:64px;opacity:.7;animation-delay:-0.8s}
   .sh8{right:18vw;top:31vh;width:62px;height:62px;opacity:.68;animation-delay:-3.9s}
+  .hint-touch{display:none}
   @media (max-width:780px){
+    .hint-desk{display:none}
+    .hint-touch{display:inline}
     .sh1{width:90px;height:90px;top:19vh;left:1vw}
     .sh2{width:62px;height:62px;top:15vh;right:1.6vw}
     .sh3{width:62px;height:62px;top:50vh;left:0}
@@ -143,10 +147,10 @@
   .panel{
     position:fixed;z-index:6;left:50%;bottom:clamp(120px,20vh,200px);
     transform:translate(-50%,10px);width:min(360px,calc(100vw - 32px));
-    background:rgba(9,28,23,.94);border:1px solid var(--line);border-radius:4px;
-    padding:18px;opacity:0;visibility:hidden;
+    background:rgba(255,250,252,.96);border:1px solid rgba(160,66,98,.2);border-radius:4px;
+    padding:18px;opacity:0;visibility:hidden;color:#5d2338;
     transition:opacity .24s ease, transform .24s ease, visibility .24s;
-    box-shadow:0 26px 60px rgba(0,0,0,.6);backdrop-filter:blur(10px);
+    box-shadow:0 24px 56px rgba(150,60,90,.26);backdrop-filter:blur(10px);
     max-height:calc(100vh - 140px);overflow-y:auto;
   }
   .panel.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -155,32 +159,33 @@
       transform:translateY(calc(-50% + 10px))}
     .panel.open{transform:translateY(-50%)}
   }
-  .panel label{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+  .panel label{display:block;font-size:11px;letter-spacing:.2em;color:rgba(102,40,62,.6);margin-bottom:8px}
   .panel input[type=text]{
-    width:100%;background:rgba(4,16,12,.9);color:var(--cream);
-    border:1px solid var(--line);border-radius:3px;padding:11px 12px;
+    width:100%;background:#fff;color:#5d2338;
+    border:1px solid rgba(160,66,98,.26);border-radius:3px;padding:11px 12px;
     font-family:inherit;font-size:14px;
   }
-  .panel input[type=text]:focus{outline:2px solid rgba(231,201,143,.5);outline-offset:1px}
+  .panel input[type=text]:focus{outline:2px solid rgba(195,63,107,.45);outline-offset:1px}
   .field{margin-top:12px}
   .field:first-child{margin-top:0}
   .btn-row{display:flex;gap:8px;margin-top:14px}
   .btn-row button{
     flex:1;min-height:42px;font-family:inherit;font-size:13px;letter-spacing:.12em;
-    background:var(--gold);color:#12261d;border:0;border-radius:3px;cursor:pointer;
+    background:#c9436f;color:#fff;border:0;border-radius:3px;cursor:pointer;
   }
-  .btn-row button:hover{background:#f2d8a8}
-  .btn-row .ghost{background:transparent;color:rgba(232,244,236,.85);border:1px solid var(--line)}
-  .btn-row .ghost:hover{background:rgba(232,244,236,.08)}
-  .btn-row .danger:hover{color:#ffb4a2;border-color:rgba(255,140,110,.45);background:rgba(255,120,90,.08)}
-  .tip{margin:12px 0 0;font-size:11px;line-height:1.7;letter-spacing:.06em;color:rgba(206,226,214,.42)}
-  #photoThumb{display:block;width:100%;max-height:190px;object-fit:cover;background:#04100c;
+  .btn-row button:hover{background:#d95b84}
+  .btn-row .ghost{background:transparent;color:rgba(102,40,62,.82);border:1px solid rgba(160,66,98,.26)}
+  .btn-row .ghost:hover{background:rgba(195,63,107,.08)}
+  .btn-row .danger:hover{color:#b73148;border-color:rgba(183,49,72,.45);background:rgba(183,49,72,.07)}
+  .tip{margin:12px 0 0;font-size:11px;line-height:1.7;letter-spacing:.06em;color:rgba(102,40,62,.52)}
+  #photoThumb{display:block;width:100%;max-height:190px;object-fit:cover;background:#f8e7ee;
     border:1px solid var(--line);border-radius:3px;margin-bottom:14px}
 
   .toast{
     position:fixed;z-index:8;left:50%;top:18px;transform:translate(-50%,-10px);
-    background:rgba(9,28,23,.96);border:1px solid var(--line);border-radius:3px;
-    color:var(--cream);font-size:12px;letter-spacing:.06em;padding:9px 16px;
+    background:rgba(255,250,252,.96);border:1px solid rgba(160,66,98,.22);border-radius:3px;
+    color:#5d2338;font-size:12px;letter-spacing:.06em;padding:9px 16px;
+    box-shadow:0 12px 28px rgba(150,60,90,.2);
     opacity:0;visibility:hidden;transition:.24s;pointer-events:none;
     max-width:calc(100vw - 32px);text-align:center;
   }
@@ -228,7 +233,7 @@
   <p class="sub" id="subLine">愿你在这一年的最后一个季节里，被温柔以待</p>
 </div>
 
-<div class="hint" id="hint">拖动旋转 · 滚轮缩放 · 点树身撒星屑</div>
+<div class="hint" id="hint"><span class="hint-desk">拖动旋转 · 滚轮缩放 · 点树身撒星屑</span><span class="hint-touch">单指拖动旋转 · 双指缩放 · 点树身撒星屑</span></div>
 
 <div class="toolbar">
   <button id="wishBtn" type="button">挂个心愿</button>
@@ -275,38 +280,38 @@
   <defs>
     <symbol id="pianoSheep" viewBox="0 0 120 120">
       <g stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-        <ellipse cx="60" cy="90" rx="22" ry="16" fill="#fff8f3" stroke="#c9739b"/>
-        <path d="M38 90 q22 15 44 0 q-3 13 -22 13 q-19 0 -22 -13 z" fill="#f9b3ce" stroke="#c9739b"/>
-        <rect x="50" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#c9739b"/>
-        <rect x="63" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#c9739b"/>
-        <ellipse cx="40" cy="76" rx="7" ry="6.4" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="80" cy="76" rx="7" ry="6.4" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="28" cy="61" rx="9.5" ry="14" transform="rotate(-20 28 61)" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="92" cy="61" rx="9.5" ry="14" transform="rotate(20 92 61)" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="28" cy="63" rx="4.6" ry="8" transform="rotate(-20 28 63)" fill="#ffd9e6" stroke="none"/>
-        <ellipse cx="92" cy="63" rx="4.6" ry="8" transform="rotate(20 92 63)" fill="#ffd9e6" stroke="none"/>
-        <circle cx="60" cy="50" r="21.7" fill="#e78ab0"/>
-        <circle cx="81" cy="52" r="14.2" fill="#e78ab0"/>
-        <circle cx="75" cy="67" r="13.2" fill="#e78ab0"/>
-        <circle cx="60" cy="72" r="13.2" fill="#e78ab0"/>
-        <circle cx="45" cy="67" r="13.2" fill="#e78ab0"/>
-        <circle cx="39" cy="52" r="14.2" fill="#e78ab0"/>
-        <circle cx="50" cy="35" r="12.2" fill="#e78ab0"/>
-        <circle cx="70" cy="35" r="12.2" fill="#e78ab0"/>
-        <circle cx="60" cy="50" r="20" fill="#fbc0d8"/>
-        <circle cx="81" cy="52" r="12.5" fill="#fbc0d8"/>
-        <circle cx="75" cy="67" r="11.5" fill="#fbc0d8"/>
-        <circle cx="60" cy="72" r="11.5" fill="#fbc0d8"/>
-        <circle cx="45" cy="67" r="11.5" fill="#fbc0d8"/>
-        <circle cx="39" cy="52" r="12.5" fill="#fbc0d8"/>
-        <circle cx="50" cy="35" r="10.5" fill="#fbc0d8"/>
-        <circle cx="70" cy="35" r="10.5" fill="#fbc0d8"/>
-        <ellipse cx="60" cy="60" rx="20" ry="18" fill="#fffaf5" stroke="#c9739b"/>
+        <ellipse cx="60" cy="90" rx="22" ry="16" fill="#fff8f3" stroke="#d98aa6"/>
+        <path d="M38 90 q22 15 44 0 q-3 13 -22 13 q-19 0 -22 -13 z" fill="#f9b3ce" stroke="#d98aa6"/>
+        <rect x="50" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#d98aa6"/>
+        <rect x="63" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#d98aa6"/>
+        <ellipse cx="40" cy="76" rx="7" ry="6.4" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="80" cy="76" rx="7" ry="6.4" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="28" cy="61" rx="9.5" ry="14" transform="rotate(-20 28 61)" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="92" cy="61" rx="9.5" ry="14" transform="rotate(20 92 61)" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="28" cy="63" rx="4.6" ry="8" transform="rotate(-20 28 63)" fill="#ffd0e0" stroke="none"/>
+        <ellipse cx="92" cy="63" rx="4.6" ry="8" transform="rotate(20 92 63)" fill="#ffd0e0" stroke="none"/>
+        <circle cx="60" cy="50" r="21.7" fill="#e79ab6"/>
+        <circle cx="81" cy="52" r="14.2" fill="#e79ab6"/>
+        <circle cx="75" cy="67" r="13.2" fill="#e79ab6"/>
+        <circle cx="60" cy="72" r="13.2" fill="#e79ab6"/>
+        <circle cx="45" cy="67" r="13.2" fill="#e79ab6"/>
+        <circle cx="39" cy="52" r="14.2" fill="#e79ab6"/>
+        <circle cx="50" cy="35" r="12.2" fill="#e79ab6"/>
+        <circle cx="70" cy="35" r="12.2" fill="#e79ab6"/>
+        <circle cx="60" cy="50" r="20" fill="#fff2e6"/>
+        <circle cx="81" cy="52" r="12.5" fill="#fff2e6"/>
+        <circle cx="75" cy="67" r="11.5" fill="#fff2e6"/>
+        <circle cx="60" cy="72" r="11.5" fill="#fff2e6"/>
+        <circle cx="45" cy="67" r="11.5" fill="#fff2e6"/>
+        <circle cx="39" cy="52" r="12.5" fill="#fff2e6"/>
+        <circle cx="50" cy="35" r="10.5" fill="#fff2e6"/>
+        <circle cx="70" cy="35" r="10.5" fill="#fff2e6"/>
+        <ellipse cx="60" cy="60" rx="20" ry="18" fill="#fffaf5" stroke="#d98aa6"/>
         <ellipse cx="52" cy="58" rx="3.9" ry="5.4" fill="#463431" stroke="none"/>
         <ellipse cx="68" cy="58" rx="3.9" ry="5.4" fill="#463431" stroke="none"/>
         <circle cx="50.8" cy="55.8" r="1.5" fill="#fff" stroke="none"/>
         <circle cx="66.8" cy="55.8" r="1.5" fill="#fff" stroke="none"/>
-        <path d="M57 67.5 q3 2.6 6 0" fill="none" stroke="#c9739b" stroke-width="1.3"/>
+        <path d="M57 67.5 q3 2.6 6 0" fill="none" stroke="#d98aa6" stroke-width="1.3"/>
         <ellipse cx="60" cy="64.5" rx="2.2" ry="1.5" fill="#f06f9b" stroke="none"/>
         <ellipse cx="45" cy="65.5" rx="3.8" ry="2.5" fill="#ffc2d6" stroke="none"/>
         <ellipse cx="75" cy="65.5" rx="3.8" ry="2.5" fill="#ffc2d6" stroke="none"/>
@@ -323,33 +328,33 @@
     </symbol>
     <symbol id="pianoSheepSleep" viewBox="0 0 120 120">
       <g stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-        <ellipse cx="60" cy="90" rx="22" ry="16" fill="#fff8f3" stroke="#c9739b"/>
-        <path d="M38 90 q22 15 44 0 q-3 13 -22 13 q-19 0 -22 -13 z" fill="#f9b3ce" stroke="#c9739b"/>
-        <rect x="50" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#c9739b"/>
-        <rect x="63" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#c9739b"/>
-        <ellipse cx="40" cy="76" rx="7" ry="6.4" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="80" cy="76" rx="7" ry="6.4" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="28" cy="61" rx="9.5" ry="14" transform="rotate(-20 28 61)" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="92" cy="61" rx="9.5" ry="14" transform="rotate(20 92 61)" fill="#fbc0d8" stroke="#c9739b"/>
-        <ellipse cx="28" cy="63" rx="4.6" ry="8" transform="rotate(-20 28 63)" fill="#ffd9e6" stroke="none"/>
-        <ellipse cx="92" cy="63" rx="4.6" ry="8" transform="rotate(20 92 63)" fill="#ffd9e6" stroke="none"/>
-        <circle cx="60" cy="50" r="21.7" fill="#e78ab0"/>
-        <circle cx="81" cy="52" r="14.2" fill="#e78ab0"/>
-        <circle cx="75" cy="67" r="13.2" fill="#e78ab0"/>
-        <circle cx="60" cy="72" r="13.2" fill="#e78ab0"/>
-        <circle cx="45" cy="67" r="13.2" fill="#e78ab0"/>
-        <circle cx="39" cy="52" r="14.2" fill="#e78ab0"/>
-        <circle cx="50" cy="35" r="12.2" fill="#e78ab0"/>
-        <circle cx="70" cy="35" r="12.2" fill="#e78ab0"/>
-        <circle cx="60" cy="50" r="20" fill="#fbc0d8"/>
-        <circle cx="81" cy="52" r="12.5" fill="#fbc0d8"/>
-        <circle cx="75" cy="67" r="11.5" fill="#fbc0d8"/>
-        <circle cx="60" cy="72" r="11.5" fill="#fbc0d8"/>
-        <circle cx="45" cy="67" r="11.5" fill="#fbc0d8"/>
-        <circle cx="39" cy="52" r="12.5" fill="#fbc0d8"/>
-        <circle cx="50" cy="35" r="10.5" fill="#fbc0d8"/>
-        <circle cx="70" cy="35" r="10.5" fill="#fbc0d8"/>
-        <ellipse cx="60" cy="60" rx="20" ry="18" fill="#fffaf5" stroke="#c9739b"/>
+        <ellipse cx="60" cy="90" rx="22" ry="16" fill="#fff8f3" stroke="#d98aa6"/>
+        <path d="M38 90 q22 15 44 0 q-3 13 -22 13 q-19 0 -22 -13 z" fill="#f9b3ce" stroke="#d98aa6"/>
+        <rect x="50" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#d98aa6"/>
+        <rect x="63" y="97" width="7" height="11" rx="3.4" fill="#fff8f3" stroke="#d98aa6"/>
+        <ellipse cx="40" cy="76" rx="7" ry="6.4" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="80" cy="76" rx="7" ry="6.4" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="28" cy="61" rx="9.5" ry="14" transform="rotate(-20 28 61)" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="92" cy="61" rx="9.5" ry="14" transform="rotate(20 92 61)" fill="#fff2e6" stroke="#d98aa6"/>
+        <ellipse cx="28" cy="63" rx="4.6" ry="8" transform="rotate(-20 28 63)" fill="#ffd0e0" stroke="none"/>
+        <ellipse cx="92" cy="63" rx="4.6" ry="8" transform="rotate(20 92 63)" fill="#ffd0e0" stroke="none"/>
+        <circle cx="60" cy="50" r="21.7" fill="#e79ab6"/>
+        <circle cx="81" cy="52" r="14.2" fill="#e79ab6"/>
+        <circle cx="75" cy="67" r="13.2" fill="#e79ab6"/>
+        <circle cx="60" cy="72" r="13.2" fill="#e79ab6"/>
+        <circle cx="45" cy="67" r="13.2" fill="#e79ab6"/>
+        <circle cx="39" cy="52" r="14.2" fill="#e79ab6"/>
+        <circle cx="50" cy="35" r="12.2" fill="#e79ab6"/>
+        <circle cx="70" cy="35" r="12.2" fill="#e79ab6"/>
+        <circle cx="60" cy="50" r="20" fill="#fff2e6"/>
+        <circle cx="81" cy="52" r="12.5" fill="#fff2e6"/>
+        <circle cx="75" cy="67" r="11.5" fill="#fff2e6"/>
+        <circle cx="60" cy="72" r="11.5" fill="#fff2e6"/>
+        <circle cx="45" cy="67" r="11.5" fill="#fff2e6"/>
+        <circle cx="39" cy="52" r="12.5" fill="#fff2e6"/>
+        <circle cx="50" cy="35" r="10.5" fill="#fff2e6"/>
+        <circle cx="70" cy="35" r="10.5" fill="#fff2e6"/>
+        <ellipse cx="60" cy="60" rx="20" ry="18" fill="#fffaf5" stroke="#d98aa6"/>
         <path d="M47.5 58.5 q4.5 3.8 9 0" fill="none" stroke="#463431" stroke-width="2.1"/>
         <path d="M63.5 58.5 q4.5 3.8 9 0" fill="none" stroke="#463431" stroke-width="2.1"/>
         <ellipse cx="60" cy="64.5" rx="2.2" ry="1.5" fill="#f06f9b" stroke="none"/>
@@ -474,10 +479,10 @@
   }
 
   const PALETTE = [
-    ['#347a55', '#22563c', '#3a7f5a', '#489467'],
-    ['#2a6547', '#1a4632', '#32714e', '#3f8b5f'],
-    ['#41925f', '#2c6647', '#4aa771', '#5bba80'],
-    ['#22593f', '#163f2d', '#2b6a4b', '#357a55']
+    ['#418f65', '#2c6d4d', '#4a9068', '#57a877'],
+    ['#377c58', '#245c42', '#3e8763', '#4da072'],
+    ['#51a874', '#3a7c5e', '#5aba82', '#6aca91'],
+    ['#2f7454', '#21543d', '#377f60', '#438d68']
   ];
   function darken(src, amount) {
     const c = makeCanvas(src.width), g = c.getContext('2d');
@@ -666,7 +671,7 @@
       { x: -0.43, z: 0.16, w: 0.145, h: 0.105, c: '#e8dbc4', r: '#b9553f', rot: 0.28 },
       { x: 0.41, z: 0.22, w: 0.125, h: 0.092, c: '#b85551', r: '#efdcc0', rot: -0.22 },
       { x: -0.14, z: 0.52, w: 0.098, h: 0.075, c: '#f0e7d4', r: '#c8a05a', rot: 0.12 },
-      { x: 0.54, z: -0.12, w: 0.085, h: 0.066, c: '#3f7355', r: '#eadfc8', rot: 0.62 }
+      { x: 0.34, z: 0.46, w: 0.104, h: 0.078, c: '#4a7d5d', r: '#eadfc8', rot: 0.5 }
     ];
 
     // 背景涂鸦雪花 / 星
@@ -897,21 +902,32 @@
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
 
     const halo = g.createRadialGradient(cx, pivotY - treeH * 0.18, treeH * 0.05, cx, pivotY - treeH * 0.1, treeH * 0.95);
-    halo.addColorStop(0, 'rgba(126,196,150,.22)');
-    halo.addColorStop(0.45, 'rgba(84,158,120,.11)');
-    halo.addColorStop(1, 'rgba(30,80,60,0)');
+    halo.addColorStop(0, 'rgba(255,252,245,.72)');
+    halo.addColorStop(0.45, 'rgba(255,246,248,.34)');
+    halo.addColorStop(1, 'rgba(255,240,246,0)');
     g.fillStyle = halo;
     g.fillRect(cx - treeH * 1.15, pivotY - treeH * 1.15, treeH * 2.3, treeH * 2.3);
 
     const pool = g.createRadialGradient(cx, baseY + treeH * 0.02, 2, cx, baseY + treeH * 0.02, treeH * 0.66);
-    pool.addColorStop(0, 'rgba(150,205,168,.22)');
-    pool.addColorStop(0.5, 'rgba(90,160,124,.10)');
-    pool.addColorStop(1, 'rgba(20,60,45,0)');
+    pool.addColorStop(0, 'rgba(255,244,249,.7)');
+    pool.addColorStop(0.5, 'rgba(255,236,244,.32)');
+    pool.addColorStop(1, 'rgba(255,226,238,0)');
     g.fillStyle = pool;
     g.save();
     g.translate(cx, baseY + treeH * 0.02);
     g.scale(1, 0.32);
     g.beginPath(); g.arc(0, 0, treeH * 0.66, 0, Math.PI * 2); g.fill();
+    g.restore();
+
+    const sh = g.createRadialGradient(cx, baseY + treeH * 0.02, 2, cx, baseY + treeH * 0.02, treeH * 0.42);
+    sh.addColorStop(0, 'rgba(146,58,92,.3)');
+    sh.addColorStop(0.6, 'rgba(146,58,92,.13)');
+    sh.addColorStop(1, 'rgba(146,58,92,0)');
+    g.fillStyle = sh;
+    g.save();
+    g.translate(cx, baseY + treeH * 0.02);
+    g.scale(1, 0.22);
+    g.beginPath(); g.arc(0, 0, treeH * 0.42, 0, Math.PI * 2); g.fill();
     g.restore();
   }
 
@@ -939,9 +955,9 @@
     for (let i = N; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
     ctx.closePath();
     const rg = ctx.createRadialGradient(cx, bottom.y - treeH * 0.35, treeH * 0.04, cx, bottom.y - treeH * 0.35, treeH * 0.62);
-    rg.addColorStop(0, 'rgba(9,34,23,.86)');
-    rg.addColorStop(0.55, 'rgba(7,28,19,.8)');
-    rg.addColorStop(1, 'rgba(4,20,14,.62)');
+    rg.addColorStop(0, 'rgba(24,74,52,.9)');
+    rg.addColorStop(0.55, 'rgba(18,60,43,.84)');
+    rg.addColorStop(1, 'rgba(12,44,32,.66)');
     ctx.fillStyle = rg;
     ctx.fill();
     ctx.restore();
@@ -953,7 +969,7 @@
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(d.spin * time * 0.001 + d.ph);
-    ctx.strokeStyle = 'rgba(226,244,236,' + alpha + ')';
+    ctx.strokeStyle = 'rgba(255,255,255,' + Math.min(0.95, alpha * 1.5) + ')';
     ctx.lineWidth = Math.max(0.7, s * 0.045);
     ctx.lineCap = 'round';
     const R = s * 0.5;
