@@ -340,7 +340,7 @@
     cx = W / 2;
     // 底部留给标题，树落在其上方
     baseY = H * 0.56;
-    treeH = Math.min(baseY * 0.88, W * (W < 640 ? 0.78 : 0.80), H * 0.56);
+    treeH = Math.min(baseY * 0.84, W * (W < 640 ? 0.78 : 0.80), H * 0.56);
     baseY = Math.min(baseY, H - 12);
 
     buildSnow();
@@ -779,11 +779,9 @@
     if (reduceMotion) render(0, true); else { t0 = performance.now(); loop(t0); }
   });
 
-  if (reduceMotion) {
-    render(0, true);
-  } else {
-    raf = requestAnimationFrame(loop);
-  }
+  // 先画一帧静态画面：即使标签页在后台、rAF 被节流，首屏也不是空白
+  render(performance.now(), true);
+  if (!reduceMotion) raf = requestAnimationFrame(loop);
 })();
 </script>
 </body>
